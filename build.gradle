@@ -1,0 +1,38 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url 'https://maven.minecraftforge.net' }
+    }
+    dependencies {
+        classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.1'
+    }
+}
+
+apply plugin: 'forge'
+
+group = 'ru.spark108'
+version = '1.0.0'
+archivesBaseName = project.name
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+
+minecraft {
+    version = '1.7.10-10.13.4.1614-1.7.10'
+    runDir = 'run'
+    replace '@VERSION@', project.version.toString()
+}
+
+dependencies {
+    implementation files('libs/Spark108-CoreChat-1.0.0-dev.jar', 'libs/Spark108-Core-1.2-dev.jar')
+    testImplementation files("${gradle.gradleHomeDir}/lib/junit-4.13.2.jar",
+                             "${gradle.gradleHomeDir}/lib/hamcrest-core-1.3.jar")
+}
+
+configurations.testRuntimeClasspath.exclude group: 'net.java.jinput', module: 'jinput-platform'
+
+def devJar = tasks.register('devJar', Jar) {
+    archiveClassifier.set('dev')
+    from sourceSets.main.output
+}
+tasks.named('assemble') { dependsOn devJar }
