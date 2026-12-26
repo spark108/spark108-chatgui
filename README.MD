@@ -9,8 +9,8 @@
 Положите в папку `mods` клиента три файла.
 
 - `Spark108-ChatGUI-1.0.0.jar`
-- [Spark108-CoreChat-1.0.0.jar](https://github.com/spark108/spark108-corechat)
-- [Spark108-Core-1.2.jar](https://github.com/spark108/spark108-core)
+- [Spark108-CoreChat-1.0.0.jar](https://github.com/Spark108-NeoForgeMods/spark108-corechat)
+- [Spark108-Core-1.2.jar](https://github.com/Spark108-NeoForgeMods/spark108-core)
 
 На сервере для распределения сообщений по каналам нужны только CoreChat и Core. Если сервер не передаёт метку, сообщение попадает в «Систему» и в [общую ленту](docs/all.png). Цвет и префикс текста на выбор канала не влияют.
 
